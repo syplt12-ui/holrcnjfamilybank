@@ -1,4 +1,103 @@
-cd holrcnjfamilybank
-git branch -M main
-git push -u origin main
+mkdir -p .github/workflows
+nano .github/workflows/virtual-atm-withdraw.yml
+name: Virtual ATM Withdrawal
+
+on:
+  workflow_dispatch:   # allows manual trigger from Actions tab
+
+jobs:
+  withdraw:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Run withdrawal script
+        run: echo "Triggering CNJTrustPay reburn for token CNJTP-021"
+.github/workflows/virtual-atm-withdraw.yml
+git add .github/workflows/virtual-atm-withdraw.yml
+git commit -m "Add Virtual ATM Withdrawal workflow"
+git push
+Triggering CNJTrustPay reburn for token CNJTP-021
+git add .github/workflows/virtual-atm-withdraw.yml
+git commit -m "Add Virtual ATM Withdrawal workflow"
+git push
+Triggering CNJTrustPay reburn for token CNJTP-021
+- name: Run withdrawal script
+  run: echo "Triggering CNJTrustPay reburn for token CNJTP-021"
+- name: Run withdrawal script
+ - name: Trigger CNJTrustPay reburn
+  run: |
+    curl -X POST https://api.cnjtrustpay.example/reburn \
+      -H "Authorization: Bearer ${{ secrets.CNJTP_TOKEN }}" \
+      -H "Content-Type: application/json" \
+      -d '{"tokenId":"CNJTP-021","reburn":true}'
+name: Virtual ATM Withdrawal
+
+on:
+  workflow_dispatch:   # allows manual trigger from Actions tab
+
+jobs:
+  withdraw:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Log reburn event
+        run: echo "Triggering CNJTrustPay reburn for token CNJTP-021"
+
+      - name: Trigger CNJTrustPay API
+        run: |
+          curl -X POST https://api.cnjtrustpay.example/reburn \
+            -H "Authorization: Bearer ${{ secrets.CNJTP_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            -d '{"tokenId":"CNJTP-021","reburn":true}'
+name: Seian Trustee Withdrawal
+
+on:
+  workflow_dispatch:
+
+jobs:
+  withdraw:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Log reburn event
+        run: echo "Triggering CNJTrustPay reburn for Seian Youngblood trustee token CNJTP-021"
+
+      - name: Trigger CNJTrustPay API
+        run: |
+          curl -X POST https://api.cnjtrustpay.example/reburn \
+            -H "Authorization: Bearer ${{ secrets.CNJTP_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            -d '{"trusteeId":"SEIANYOUNGBLOOD","tokenId":"CNJTP-021","reburn":true}'
+name: Jennifer Trustee Withdrawal
+
+on:
+  workflow_dispatch:
+
+jobs:
+  withdraw:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Log reburn event
+        run: echo "Triggering CNJTrustPay reburn for Jennifer Garcia trustee token CNJTP-022"
+
+      - name: Trigger CNJTrustPay API
+        run: |
+          curl -X POST https://api.cnjtrustpay.example/reburn \
+            -H "Authorization: Bearer ${{ secrets.CNJTP_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            -d '{"trusteeId":"JENNIFERGARCIA","tokenId":"CNJTP-022","reburn":true}'
+git add .github/workflows/seian-trustee-withdraw.yml .github/workflows/jennifer-trustee-withdraw.yml
+git commit -m "Add trustee withdrawal workflows for Seian and Jennifer"
+git push
+
+
 
